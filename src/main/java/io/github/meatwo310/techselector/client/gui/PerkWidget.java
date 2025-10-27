@@ -59,25 +59,8 @@ public class PerkWidget extends AbstractWidget {
         this.onClickAction.accept(this.perkId);
     }
 
-    // ----------------------------------------------------
-    // 以下の2つは AbstractWidget のために最低限必要な実装
-    // ----------------------------------------------------
-
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
         this.defaultButtonNarrationText(narrationElementOutput);
-    }
-
-    @Override
-    public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
-        if (!this.active || !this.visible) {
-            return false;
-        }
-        if (this.isValidClickButton(pButton) && this.clicked(pMouseX, pMouseY)) {
-            this.playDownSound(Minecraft.getInstance().getSoundManager());
-            this.onClick(pMouseX, pMouseY);
-            return true;
-        }
-        return false;
     }
 }
